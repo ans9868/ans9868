@@ -19,32 +19,29 @@ When I have free time, I actively contribute to [ray-project/ray](https://github
 ---
 
 ## 📦 Open-Source Work: Ray Contributor
+* **[Bayesian Searcher Stability & Modernization (Ax, Optuna, BayesOpt) #60512](https://github.com/ray-project/ray/issues/60512):** Led a comprehensive roadmap to modernize dependency graphs, fix silent-failure edge cases, and upgrade legacy APIs across Ray Tune's search integrations.
 
-* **[Bayesian Searcher Stability & Modernization (Ax, Optuna, BayesOpt) #60512](https://github.com/ray-project/ray/issues/60512):** Roadmap for improving Ray Tune Bayesian searchers and dependency modernization.
+  * **[Merged] Modernize AxSearch API to 1.x** — [#60522](https://github.com/ray-project/ray/pull/60522)  
+    Upgraded the core tuning stack for `ax-platform` 1.0+ compatibility and handled stricter validation runtime behavior.
+    * Updated to modern Ax 1.x-style `ObjectiveProperties` / `objectives={...}` APIs.
+    * Resolved `AssertionError` bugs introduced by stricter Ax 1.0+ internal checks.
+    * Aligned `tune-requirements.txt` and compiled lockfiles with the updated Ax dependency set.
 
-  - **[Completed] Modernize AxSearch API to 1.x** — [#60522](https://github.com/ray-project/ray/pull/60522)  
-    Upgraded the core tuning stack for `ax-platform` 1.0+ compatibility and stricter validation behavior.
-    
-    - Updated to Ax 1.x-style `ObjectiveProperties` / `objectives={...}` APIs.
-    - Handled `AssertionError` cases introduced by stricter Ax 1.0+ checks.
-    - Aligned `tune-requirements.txt` and compiled lockfiles with the modern Ax dependency set.
+  * **[Merged] Fix BayesOptSearch "Silent Stop" Bug** — [#64288](https://github.com/ray-project/ray/pull/64288)  
+    Resolved a critical issue where duplicate suggestions were filtered after Gaussian Process (GP) saturation, causing hyperparameter tuning experiments to end prematurely without a clear exit signal.
+    * Implemented instrumentation and explicit user warnings when duplicate points are dropped.
+    * Added an exploratory/random fallback mechanism when the GP repeatedly samples the same point.
+    * Documented exact saturation semantics in docstrings and official Ray Tune user guides.
 
-  - **Related CI / dependency work**
-    - [#62596](https://github.com/ray-project/ray/pull/62596) — Split `ci_docgpu` CPU/GPU depsets to resolve pip-compile version suffix conflicts.
-    - [#62471](https://github.com/ray-project/ray/pull/62471) — Fixed a Windows Conda `PermissionError` caused by in-place update behavior during cleanup.
+  * **[Merged] Enforce Optuna 3.x+ Version Consistency** — [#64242](https://github.com/ray-project/ray/pull/64242)  
+    Eliminated architectural inconsistencies across Ray Tune docs, code, and tests. Added runtime guardrails enforcing `optuna>=3.0.0` and aligned all test environments.
 
-  - **[Approved] Require `optuna>=3.0.0` in OptunaSearch** — [#64242](https://github.com/ray-project/ray/pull/64242)  
-    Updated docs and added a guard rail for Optuna 3.x compatibility.
+  * **[Merged] Core CI & Multi-Platform Dependency Modernization** Unblocked ecosystem modernization by resolving deep-seated CI and environment conflicts.
+    * [#62596](https://github.com/ray-project/ray/pull/62596) — Split `ci_docgpu` CPU and GPU depsets to cleanly isolate explicit hardware indices, resolving a `pip-compile` local version suffix clash (`+pt27cpu` vs `+pt27cu128`).
+    * [#62471](https://github.com/ray-project/ray/pull/62471) — Fixed a critical Windows Conda `PermissionError` by isolating an in-place update race condition during runtime cleanup.
 
-  - **BayesOptSearch (“silent stop”)**
-    - Duplicate suggestions can be filtered after GP saturation, which may end experiments early without a clear signal.
-    - Planned fix: warn when duplicate points are dropped.
-    - Planned fix: consider a random/exploratory fallback when the GP repeats the same suggestion.
-    - Planned fix: document current semantics in docstrings and/or Ray Tune docs.
-
-  - **[Approved] Docs: Python Dependency Guide** — [#63547](https://github.com/ray-project/ray/pull/63547)  
-    Added a developer guide covering Ray’s 3-layer dependency graph, `uv` conflict resolution, and cross-platform edge cases.
-
+  * **[Approved] Docs: Python Dependency Guide** — [#63547](https://github.com/ray-project/ray/pull/63547)  
+    Authored a developer guide mapping Ray's 3-layer dependency graph, `uv` conflict resolution workflows, and cross-platform architecture edge cases.
 ---
 
 ## 🔬 Research
