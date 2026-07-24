@@ -36,7 +36,7 @@ When I have free time, I actively contribute to [ray-project/ray](https://github
   * **[Merged] Enforce Optuna 3.x+ Version Consistency** — [#64242](https://github.com/ray-project/ray/pull/64242)  
     Eliminated architectural inconsistencies across Ray Tune docs, code, and tests. Added runtime guardrails enforcing `optuna>=3.0.0` and aligned all test environments.
 
-  * **[Merged] Core CI & Multi-Platform Dependency Modernization** Unblocked ecosystem modernization by resolving deep-seated CI and environment conflicts.
+  * **[Closed] Core CI & Multi-Platform Dependency Modernization** Unblocked ecosystem modernization by resolving deep-seated CI and environment conflicts.
     * [#62596](https://github.com/ray-project/ray/pull/62596) — Split `ci_docgpu` CPU and GPU depsets to cleanly isolate explicit hardware indices, resolving a `pip-compile` local version suffix clash (`+pt27cpu` vs `+pt27cu128`).
     * [#62471](https://github.com/ray-project/ray/pull/62471) — Fixed a critical Windows Conda `PermissionError` by isolating an in-place update race condition during runtime cleanup.
 
