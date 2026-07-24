@@ -40,7 +40,7 @@ When I have free time, I actively contribute to [ray-project/ray](https://github
     * [#62596](https://github.com/ray-project/ray/pull/62596) — Split `ci_docgpu` CPU and GPU depsets to cleanly isolate explicit hardware indices, resolving a `pip-compile` local version suffix clash (`+pt27cpu` vs `+pt27cu128`).
     * [#62471](https://github.com/ray-project/ray/pull/62471) — Fixed a critical Windows Conda `PermissionError` by isolating an in-place update race condition during runtime cleanup.
 
-  * **[Approved] Docs: Python Dependency Guide** — [#63547](https://github.com/ray-project/ray/pull/63547)  
+  * **[Merged] Docs: Python Dependency Guide** — [#63547](https://github.com/ray-project/ray/pull/63547)  
     Authored a developer guide mapping Ray's 3-layer dependency graph, `uv` conflict resolution workflows, and cross-platform architecture edge cases.
 ---
 
