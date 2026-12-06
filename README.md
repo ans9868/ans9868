@@ -1,8 +1,6 @@
 # Hi, I'm Adel
 
-I just graduated from **NYU** with a CS B.S. (and a Math minor), specializing in Computational Neuroscience. Because reading neural time-series data isn't painful enough, I do heavy software engineering and distributed systems work on the side. 
-
-When I have free time, I actively contribute to [ray-project/ray](https://github.com/ray-project/ray) or read research papers.
+I am currently in Paris-Saclay's CNN (Computational Neuroscience & Neuroengineering) Masters program. I also gruaduated NYU with a CS B.S. (and a Math minor). Because reading neural time-series data isn't painful enough when I have free time, I actively contribute to [ray-project/ray](https://github.com/ray-project/ray) or read research papers.
 
 ---
 
